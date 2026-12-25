@@ -10,7 +10,7 @@ Necesitas macOS 13 o posterior y las herramientas de Xcode (`xcode-select --inst
 
 ```bash
 curl -L https://github.com/carlosortet/lippy/archive/refs/heads/main.zip -o lippy.zip \
-  && unzip -q -o lippy.zip && cd lippy-main/mac && ./scripts/build-app.sh --install
+  && unzip -q -o lippy.zip && cd lippy-main/mac && bash scripts/build-app.sh --install
 ```
 
 Esto compila Lippy en tu Mac, la copia en `/Applications` y la abre. Aparecerá 👄 en la barra de menús.

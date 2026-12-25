@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila Lippy.app en tu Mac. Uso: ./scripts/build-app.sh [--install]
+# Compila Lippy.app en tu Mac. Uso: bash scripts/build-app.sh [--install]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
