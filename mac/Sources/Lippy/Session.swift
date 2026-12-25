@@ -3,7 +3,7 @@ import AVFoundation
 
 /// El ciclo de una frase: leer → borrador → escribir donde estaba el cursor.
 final class SessionController: ObservableObject {
-    enum Phase { case idle, reading, draft, message }
+    enum Phase { case idle, reading, thinking, draft, message }
 
     @Published var phase: Phase = .idle
     @Published var hint = ""
@@ -85,12 +85,22 @@ final class SessionController: ObservableObject {
     func finish() {
         limitTimer?.invalidate()
         tracker.stop()
-        guard let seq = Matcher.prepare(frames) else {
-            return show("No he visto movimiento de labios. Vuelve a intentarlo.")
+        phase = .thinking
+        let captured = frames, trained = store.trained
+        // El DTW puede tardar con muchas frases: fuera del hilo principal.
+        DispatchQueue.global(qos: .userInitiated).async {
+            let seq = Matcher.prepare(captured)
+            let ranked = seq.map { Matcher.rank($0, phrases: trained) } ?? []
+            let limit = Matcher.threshold(trained)
+            DispatchQueue.main.async { self.present(seen: seq != nil, ranked: ranked, limit: limit) }
         }
-        let ranked = Matcher.rank(seq, phrases: store.trained)
+    }
+
+    private func present(seen: Bool, ranked: [Matcher.Candidate], limit: Float?) {
+        guard phase == .thinking else { return }   // cancelado mientras pensaba
+        guard seen else { return show("No he visto movimiento de labios. Vuelve a intentarlo.") }
         guard let best = ranked.first else { return show("No tengo muestras con las que comparar.") }
-        if let limit = Matcher.threshold(store.trained), best.distance > limit {
+        if let limit, best.distance > limit {
             return show("No reconozco esa frase. Repítela o grábala en «Mis frases».")
         }
         candidates = Array(ranked.prefix(3))

@@ -55,6 +55,9 @@ struct OverlayView: View {
                 Text(s.hint).font(.callout)
                 MouthMeter(opening: s.opening)
                 Text("⌃⌥Espacio termina · ⌃⌥X cancela").font(.caption).foregroundStyle(.secondary)
+            case .thinking:
+                Text("Interpretando…").font(.callout)
+                ProgressView().controlSize(.small)
             case .draft:
                 ForEach(Array(s.candidates.enumerated()), id: \.offset) { i, c in
                     Button { s.choose(i) } label: {

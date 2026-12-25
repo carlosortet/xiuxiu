@@ -2,7 +2,7 @@
 
 Articula una frase sin voz frente a la cámara y Lippy la escribe donde tienes el cursor. En español, sin micrófono y sin conexión.
 
-> **Estado: v0.1 experimental.** Reconoce las **frases personales** que hayas grabado antes. Todavía no transcribe frases nuevas; eso llega en v0.2 (ver [PRD](PRD.md)).
+> **Estado: v0.1 experimental.** El núcleo (cámara, Vision, reconocimiento y vistas) compila y pasa pruebas sintéticas ([detalles](mac/Tests/README.md)); la app completa aún no se ha compilado en un Mac. Reconoce las **frases personales** que hayas grabado antes. Todavía no transcribe frases nuevas; eso llega en v0.2 (ver [PRD](PRD.md)).
 
 ## Descargar e instalar
 
