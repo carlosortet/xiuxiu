@@ -1,0 +1,148 @@
+import AppKit
+import AVFoundation
+
+/// El ciclo de una frase: leer → borrador → escribir donde estaba el cursor.
+final class SessionController: ObservableObject {
+    enum Phase { case idle, reading, draft, message }
+
+    @Published var phase: Phase = .idle
+    @Published var hint = ""
+    @Published var opening: Float = 0
+    @Published var candidates: [Matcher.Candidate] = []
+    @Published var message = ""
+    @Published var pendingCopy: String?
+
+    let store: PhraseStore
+    let tracker: LipTracker
+    /// Mientras se graban muestras, los cuadros van a la ventana de entrenamiento.
+    var recordingSink: ((LipFrame?, LipTracker.Status) -> Void)?
+
+    private var frames: [LipFrame] = []
+    private var target: InsertTarget?
+    private var limitTimer: Timer?
+    private lazy var overlay = OverlayPanel(session: self)
+    static let maxSeconds: TimeInterval = 8
+
+    init(store: PhraseStore, tracker: LipTracker) {
+        self.store = store
+        self.tracker = tracker
+        tracker.onFrame = { [weak self] f, s in self?.handle(f, s) }
+    }
+
+    func hotKey(_ id: HotKeyID) {
+        switch (id, phase) {
+        case (.main, .idle), (.main, .message): start()
+        case (.main, .reading): finish()
+        case (.main, .draft), (.alt1, .draft): choose(0)
+        case (.alt2, .draft): choose(1)
+        case (.alt3, .draft): choose(2)
+        case (.cancel, _): cancel()
+        default: break
+        }
+    }
+
+    func start() {
+        guard recordingSink == nil else { return show("Termina antes la grabación de «Mis frases».") }
+        guard !store.trained.isEmpty else { return show("Primero graba tus frases en 👄 › Mis frases…") }
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized: break
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { ok in DispatchQueue.main.async { if ok { self.start() } } }
+            return
+        default:
+            return show("Lippy necesita la cámara: Ajustes del Sistema › Privacidad y seguridad › Cámara.")
+        }
+        target = TextInserter.captureTarget()
+        frames = []
+        candidates = []
+        pendingCopy = nil
+        opening = 0
+        hint = "Encendiendo la cámara…"
+        phase = .reading
+        HotKeys.shared.setSessionKeys(true)
+        overlay.show()
+        do { try tracker.start() } catch { return show("No encuentro ninguna cámara.") }
+        limitTimer?.invalidate()
+        limitTimer = Timer.scheduledTimer(withTimeInterval: Self.maxSeconds, repeats: false) { [weak self] _ in
+            if self?.phase == .reading { self?.finish() }
+        }
+    }
+
+    private func handle(_ frame: LipFrame?, _ status: LipTracker.Status) {
+        if let sink = recordingSink { return sink(frame, status) }
+        guard phase == .reading else { return }
+        switch status {
+        case .tracking: hint = "Te veo · articula la frase en silencio"
+        case .noFace: hint = "No veo tu boca · acércate o busca más luz"
+        case .multipleFaces: hint = "Hay más de una cara · pausa"
+        }
+        if let frame {
+            frames.append(frame)
+            opening = frame.opening
+        }
+    }
+
+    func finish() {
+        limitTimer?.invalidate()
+        tracker.stop()
+        guard let seq = Matcher.prepare(frames) else {
+            return show("No he visto movimiento de labios. Vuelve a intentarlo.")
+        }
+        let ranked = Matcher.rank(seq, phrases: store.trained)
+        guard let best = ranked.first else { return show("No tengo muestras con las que comparar.") }
+        if let limit = Matcher.threshold(store.trained), best.distance > limit {
+            return show("No reconozco esa frase. Repítela o grábala en «Mis frases».")
+        }
+        candidates = Array(ranked.prefix(3))
+        phase = .draft
+    }
+
+    func choose(_ i: Int) {
+        guard phase == .draft, i < candidates.count else { return }
+        let text = candidates[i].text
+        guard let target else { return offerCopy(text, "No sé dónde estaba el cursor.") }
+        switch TextInserter.insert(text, into: target) {
+        case .inserted: close()
+        case .changedTarget: offerCopy(text, "Has cambiado de ventana o de campo; no he escrito nada.")
+        case .blocked(let why): offerCopy(text, "Aquí no escribo (\(why)).")
+        case .unsupported: offerCopy(text, "Esta app no acepta escritura directa.")
+        case .noPermission:
+            TextInserter.promptTrust()
+            offerCopy(text, "Activa Lippy en Ajustes › Privacidad y seguridad › Accesibilidad.")
+        }
+    }
+
+    func copy(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+        close()
+    }
+
+    func cancel() {
+        limitTimer?.invalidate()
+        tracker.stop()
+        close()
+    }
+
+    private func close() {
+        phase = .idle
+        pendingCopy = nil
+        HotKeys.shared.setSessionKeys(false)
+        overlay.hide()
+    }
+
+    private func offerCopy(_ text: String, _ why: String) {
+        show(why)
+        pendingCopy = text
+    }
+
+    private func show(_ text: String) {
+        limitTimer?.invalidate()
+        tracker.stop()
+        message = text
+        pendingCopy = nil
+        phase = .message
+        HotKeys.shared.setSessionKeys(true)
+        overlay.show()
+    }
+}
