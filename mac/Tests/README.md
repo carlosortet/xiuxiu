@@ -1,6 +1,6 @@
-# Pruebas del núcleo de Lippy
+# Pruebas del núcleo de Xiuxiu
 
-`LippyTests.swift` genera secuencias sintéticas de labios (4 frases, 3 muestras cada una, con ritmo y ruido distintos) y comprueba el reconocedor (`Matcher`) sin cámara.
+`XiuxiuTests.swift` genera secuencias sintéticas de labios (4 frases, 3 muestras cada una, con ritmo y ruido distintos) y comprueba el reconocedor (`Matcher`) sin cámara.
 
 Resultado del 25/12/2026, compilado con Swift 6.4 y el SDK de Apple (simulador iOS 27.2):
 

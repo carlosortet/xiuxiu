@@ -46,7 +46,7 @@ struct OverlayView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Circle().fill(s.phase == .reading ? Color.red : Color.gray).frame(width: 10, height: 10)
-                Text("Lippy").font(.headline)
+                Text("Xiuxiu").font(.headline)
                 Spacer()
                 Button { s.cancel() } label: { Image(systemName: "xmark") }.buttonStyle(.plain)
             }

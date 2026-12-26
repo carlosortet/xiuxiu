@@ -1,8 +1,8 @@
 import Foundation
 import CoreGraphics
 
-/// Pruebas sintéticas del reconocedor de Lippy (sin cámara).
-enum LippyTests {
+/// Pruebas sintéticas del reconocedor de Xiuxiu (sin cámara).
+enum XiuxiuTests {
     struct LCG { var s: UInt64; mutating func next() -> Float { s = s &* 6364136223846793005 &+ 1442695040888963407; return Float((s >> 33) % 10000) / 10000 - 0.5 } }
 
     static func frame(open: Float, width: Float, rng: inout LCG) -> LipFrame {

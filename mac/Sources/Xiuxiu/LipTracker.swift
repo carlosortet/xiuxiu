@@ -1,7 +1,7 @@
 import AVFoundation
 import Vision
 
-enum LippyError: Error { case noCamera }
+enum XiuxiuError: Error { case noCamera }
 
 /// Un instante de la boca: geometría de los labios normalizada respecto a la cara.
 struct LipFrame {
@@ -17,7 +17,7 @@ final class LipTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     var onFrame: ((LipFrame?, Status) -> Void)?
 
     private let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "work.aleph0.lippy.camera")
+    private let queue = DispatchQueue(label: "work.aleph0.xiuxiu.camera")
     private let request = VNDetectFaceLandmarksRequest()
     private var configured = false
 
@@ -35,16 +35,16 @@ final class LipTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
         defer { session.commitConfiguration() }
         if session.canSetSessionPreset(.hd1280x720) { session.sessionPreset = .hd1280x720 }
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front)
-                ?? AVCaptureDevice.default(for: .video) else { throw LippyError.noCamera }
+                ?? AVCaptureDevice.default(for: .video) else { throw XiuxiuError.noCamera }
         let input = try AVCaptureDeviceInput(device: device)
-        guard session.canAddInput(input) else { throw LippyError.noCamera }
+        guard session.canAddInput(input) else { throw XiuxiuError.noCamera }
         session.addInput(input)
 
         let output = AVCaptureVideoDataOutput()
         output.alwaysDiscardsLateVideoFrames = true
         output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange]
         output.setSampleBufferDelegate(self, queue: queue)
-        guard session.canAddOutput(output) else { throw LippyError.noCamera }
+        guard session.canAddOutput(output) else { throw XiuxiuError.noCamera }
         session.addOutput(output)
         configured = true
     }

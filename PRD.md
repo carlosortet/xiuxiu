@@ -1,11 +1,11 @@
-# Lippy · Documento de requisitos de producto (PRD)
+# Xiuxiu · Documento de requisitos de producto (PRD)
 
-**Versión 0.1 · 25 de diciembre de 2026 · Responsable: Carlos**
+**Versión 0.2 · 26 de diciembre de 2026 · Responsable: Carlos**
 Plan técnico relacionado: [plan.md](plan.md) · Código: [mac/](mac/)
 
 ## 1. Resumen
 
-Lippy es una aplicación para Mac que convierte el movimiento silencioso de tus labios en texto, justo donde tienes el cursor. Activas un atajo, articulas la frase sin voz frente a la cámara del MacBook y el texto aparece en Mail, Notas, WhatsApp o cualquier campo compatible.
+Xiuxiu es una aplicación para Mac que convierte el movimiento silencioso de tus labios en texto, justo donde tienes el cursor. Activas un atajo, articulas la frase sin voz frente a la cámara del MacBook y el texto aparece en Mail, Notas, WhatsApp o cualquier campo compatible.
 
 **Promesa:** dictar en una biblioteca, en una reunión o con un bebé dormido al lado, en español, sin micrófono y sin que el vídeo salga del Mac.
 
@@ -35,7 +35,7 @@ Lippy es una aplicación para Mac que convierte el movimiento silencioso de tus 
 4. **Nunca se equivoca de destino.** Comprueba la app y el campo antes de escribir, no usa el portapapeles por su cuenta y nunca pulsa Enviar.
 5. **Licencia comercial limpia.** Modelos propios o con licencia compatible (pendiente, ver §10).
 
-> **Decisión pendiente sobre el nombre.** «Lippy» ya está en uso en una app idéntica con dominio propio. Recomiendo elegir otro nombre antes de publicar (ideas: *Labia*, *Mudo*, *Susurro*, *Silabia*).
+> **Nombre.** *Xiuxiu* viene del catalán *xiuxiuejar*, «susurrar». Es corto, suena a lo que hace y no choca con otras apps de lectura labial. Se descartaron *Lippy* (ya existe una app idéntica en lippy.dev) y *LipReader* (genérico y saturado).
 
 ## 5. Usuarios
 
@@ -57,7 +57,7 @@ Reconoce frases que el usuario ha grabado antes y las escribe en el campo activo
 - Rechaza lo que no se parece a ninguna frase (umbral calculado con tus repeticiones).
 - Borrador con hasta 3 alternativas: `⌃⌥1/2/3` o clic.
 - Escritura mediante Accesibilidad, solo si siguen activos la misma app y el mismo campo. Bloquea contraseñas, terminales y texto seleccionado. Si no puede, ofrece un botón «Copiar».
-- Solo guarda la geometría de los labios en `~/Library/Application Support/Lippy/`. Nunca guarda vídeo.
+- Solo guarda la geometría de los labios en `~/Library/Application Support/Xiuxiu/`. Nunca guarda vídeo.
 
 ### v0.2 · Dictado libre en español (experimental)
 - Modelo visual de habla en español ejecutado en local (Core ML/MLX) que propone varias hipótesis.
@@ -112,7 +112,7 @@ Leer los labios de otras personas, grabar vídeo, iPhone/Windows (de momento), e
 | Labios ambiguos («pala/bala», «dos/doce») | Alto | Alternativas visibles, revisión de cifras y negaciones, ajuste personal |
 | Articular en silencio cambia el movimiento | Alto | Entrenar con muestras silenciosas del propio usuario |
 | Licencias de modelos y datos (LRS3, etc. son no comerciales) | Alto para vender | Dataset propio en español con consentimiento o licencia comercial |
-| Conflicto de nombre con lippy.dev | Medio | Renombrar antes de publicar |
+| Pronunciación de «Xiuxiu» fuera de Cataluña | Bajo | Explicar el origen en la web; posible lema «escribe en un susurro» |
 | Apps que no aceptan escritura por Accesibilidad | Medio | Botón «Copiar» y método de entrada en v1.0 |
 | Poca luz o cara de perfil | Medio | Avisos en vivo y recorte estable de la boca |
 
@@ -123,7 +123,7 @@ Leer los labios de otras personas, grabar vídeo, iPhone/Windows (de momento), e
 
 ## 12. Preguntas abiertas
 
-1. ¿Nombre definitivo?
+1. ¿Dominio? (xiuxiu.app y xiuxiu.dev no tenían web el 26/12/2026, falta confirmar si están registrados; .com, .ai y .cat están ocupados)
 2. ¿Producto gratuito y abierto, o de pago con modelo propio?
 3. ¿Primer público: profesionales o personas sin voz? Cambia la prioridad entre dictado libre y frases fiables.
 4. ¿Colaborar con el proyecto de farajgrow (aportar español) en lugar de competir?

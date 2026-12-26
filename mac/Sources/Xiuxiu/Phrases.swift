@@ -7,14 +7,14 @@ struct Phrase: Codable, Identifiable {
     var samples: [[[Float]]] = []
 }
 
-/// Se guarda en ~/Library/Application Support/Lippy/phrases.json (solo geometría de labios, nunca vídeo).
+/// Se guarda en ~/Library/Application Support/Xiuxiu/phrases.json (solo geometría de labios, nunca vídeo).
 final class PhraseStore: ObservableObject {
     @Published private(set) var phrases: [Phrase] = []
     private let url: URL
 
     init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Lippy", isDirectory: true)
+            .appendingPathComponent("Xiuxiu", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         url = dir.appendingPathComponent("phrases.json")
         if let data = try? Data(contentsOf: url),

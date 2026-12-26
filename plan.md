@@ -1,16 +1,16 @@
-# Lippy · Dictado silencioso para Mac
+# Xiuxiu · Dictado silencioso para Mac
 
-**Primera meta** — Deja el cursor en Notas, activa Lippy y articula «Llego en diez minutos» sin emitir sonido. Revisa la frase, confírmala y sigue escribiendo en el mismo sitio. La cámara se apaga al terminar y el micrófono permanece desactivado.
+**Primera meta** — Deja el cursor en Notas, activa Xiuxiu y articula «Llego en diez minutos» sin emitir sonido. Revisa la frase, confírmala y sigue escribiendo en el mismo sitio. La cámara se apaga al terminar y el micrófono permanece desactivado.
 
-La primera decisión es comprobar si cuesta menos corregir lo que Lippy entiende que escribir el mensaje entero. Para averiguarlo probaremos en paralelo la lectura de labios y la inserción de texto. Así podremos localizar el problema si una frase correcta acaba mal escrita o en otra ventana.
+La primera decisión es comprobar si cuesta menos corregir lo que Xiuxiu entiende que escribir el mensaje entero. Para averiguarlo probaremos en paralelo la lectura de labios y la inserción de texto. Así podremos localizar el problema si una frase correcta acaba mal escrita o en otra ventana.
 
 ## 1. La experiencia que queremos
 
-1. **Activar.** Lippy vive en la barra de menús. Un atajo global configurable inicia una frase sin quitar el foco a la aplicación. La primera vez explica y solicita los permisos de cámara y Accesibilidad por separado.
+1. **Activar.** Xiuxiu vive en la barra de menús. Un atajo global configurable inicia una frase sin quitar el foco a la aplicación. La primera vez explica y solicita los permisos de cámara y Accesibilidad por separado.
 2. **Hablar en silencio.** Un punto rojo señala que la cámara está activa. Una pequeña ventana flotante sin foco muestra «Acércate», «Más luz» o «Listo». Si hay dos caras o se pierde la boca, se detiene la lectura.
 3. **Terminar.** Al repetir el atajo se apaga la cámara y aparece el borrador. Usar un final explícito permite hacer pausas dentro de una frase. Más adelante se probará el cierre automático por inactividad, con un límite de tiempo visible.
-4. **Resolver dudas.** Si Lippy duda entre «pala» y «bala», destaca la palabra y ofrece alternativas. Si falta información, pide repetir el fragmento. Los nombres, las cifras y las negaciones merecen una revisión especial. El usuario puede editar el borrador o descartarlo con Escape.
-5. **Escribir.** Al confirmar, Lippy comprueba que siguen activos la misma aplicación, ventana, campo y posición del cursor. Inserta el texto una sola vez. Si algo ha cambiado, conserva el borrador localmente hasta que el usuario elija el destino o lo descarte. Lippy nunca pulsa Enviar.
+4. **Resolver dudas.** Si Xiuxiu duda entre «pala» y «bala», destaca la palabra y ofrece alternativas. Si falta información, pide repetir el fragmento. Los nombres, las cifras y las negaciones merecen una revisión especial. El usuario puede editar el borrador o descartarlo con Escape.
+5. **Escribir.** Al confirmar, Xiuxiu comprueba que siguen activos la misma aplicación, ventana, campo y posición del cursor. Inserta el texto una sola vez. Si algo ha cambiado, conserva el borrador localmente hasta que el usuario elija el destino o lo descarte. Xiuxiu nunca pulsa Enviar.
 
 La escritura automática por frases será opcional, solo en aplicaciones probadas y cuando haya suficiente evidencia de precisión. El texto provisional siempre se queda fuera del documento.
 
@@ -18,7 +18,7 @@ La escritura automática por frases será opcional, solo en aplicaciones probada
 
 Los labios ofrecen pistas parciales. La posición de la lengua y la vibración de las cuerdas vocales pueden distinguir palabras que se ven prácticamente iguales. Un modelo de idioma ayuda a elegir entre posibilidades, pero también puede inventar una frase perfectamente natural.
 
-Como referencia, [Ma y colaboradores](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages#model-zoo) publican un **44,5 % de tasa de error por palabra** en español con vídeo de CMU-MOSEAS. Esa cifra describe una prueba concreta. No predice el rendimiento de Lippy con una cámara de portátil. Además, [Petridis y colaboradores](https://doi.org/10.1109/ICASSP.2018.8461596) observaron pérdidas de precisión al pasar del habla con voz a la articulación silenciosa.
+Como referencia, [Ma y colaboradores](https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages#model-zoo) publican un **44,5 % de tasa de error por palabra** en español con vídeo de CMU-MOSEAS. Esa cifra describe una prueba concreta. No predice el rendimiento de Xiuxiu con una cámara de portátil. Además, [Petridis y colaboradores](https://doi.org/10.1109/ICASSP.2018.8461596) observaron pérdidas de precisión al pasar del habla con voz a la articulación silenciosa.
 
 **Decisión de partida.** Probar primero en español, con un usuario, un MacBook con Apple Silicon y frases cortas. Medir por separado el dictado libre y un repertorio de frases personales. Poder reconocer «Te llamo luego» entre veinte opciones sería útil, pero seguiría pendiente demostrar que podemos transcribir una frase nueva.
 

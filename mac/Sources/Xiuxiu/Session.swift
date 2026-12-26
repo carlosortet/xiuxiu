@@ -50,7 +50,7 @@ final class SessionController: ObservableObject {
             AVCaptureDevice.requestAccess(for: .video) { ok in DispatchQueue.main.async { if ok { self.start() } } }
             return
         default:
-            return show("Lippy necesita la cámara: Ajustes del Sistema › Privacidad y seguridad › Cámara.")
+            return show("Xiuxiu necesita la cámara: Ajustes del Sistema › Privacidad y seguridad › Cámara.")
         }
         target = TextInserter.captureTarget()
         frames = []
@@ -118,7 +118,7 @@ final class SessionController: ObservableObject {
         case .unsupported: offerCopy(text, "Esta app no acepta escritura directa.")
         case .noPermission:
             TextInserter.promptTrust()
-            offerCopy(text, "Activa Lippy en Ajustes › Privacidad y seguridad › Accesibilidad.")
+            offerCopy(text, "Activa Xiuxiu en Ajustes › Privacidad y seguridad › Accesibilidad.")
         }
     }
 

@@ -26,7 +26,7 @@ final class HotKeys {
         mainRef = register(.main, kVK_Space)
     }
 
-    /// ⌃⌥1-3 y ⌃⌥X solo existen mientras Lippy está leyendo o enseñando un borrador.
+    /// ⌃⌥1-3 y ⌃⌥X solo existen mientras Xiuxiu está leyendo o enseñando un borrador.
     func setSessionKeys(_ on: Bool) {
         if on {
             guard draftRefs.isEmpty else { return }
@@ -40,7 +40,7 @@ final class HotKeys {
 
     private func register(_ id: HotKeyID, _ key: Int) -> EventHotKeyRef? {
         var ref: EventHotKeyRef?
-        let hid = EventHotKeyID(signature: OSType(0x4C49_5050), id: id.rawValue) // "LIPP"
+        let hid = EventHotKeyID(signature: OSType(0x5849_5558), id: id.rawValue) // "XIUX"
         RegisterEventHotKey(UInt32(key), mods, hid, GetApplicationEventTarget(), 0, &ref)
         return ref
     }

@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Lippy",
+    name: "Xiuxiu",
     platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(
-            name: "Lippy",
-            path: "Sources/Lippy",
+            name: "Xiuxiu",
+            path: "Sources/Xiuxiu",
             linkerSettings: [
                 .linkedFramework("AVFoundation"),
                 .linkedFramework("Vision"),

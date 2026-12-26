@@ -19,7 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(item("Mis frases…", #selector(openTraining)))
         menu.addItem(item("Revisar permisos", #selector(checkPermissions)))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Salir de Lippy", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Salir de Xiuxiu", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
 
         HotKeys.shared.install { [weak self] id in self?.session.hotKey(id) }
@@ -40,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 480),
                              styleMask: [.titled, .closable, .resizable, .miniaturizable],
                              backing: .buffered, defer: false)
-            w.title = "Lippy · Mis frases"
+            w.title = "Xiuxiu · Mis frases"
             w.isReleasedWhenClosed = false
             w.contentView = NSHostingView(rootView: TrainingView(store: store, rec: recorder))
             w.center()
