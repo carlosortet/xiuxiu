@@ -30,6 +30,7 @@ Xiuxiu nunca pulsa Enviar, no escribe en contraseñas ni terminales y no sustitu
 ## Catalán
 
 - [`data/frases-ca.txt`](data/frases-ca.txt): 100 frases frecuentes de mensajería en catalán, en 8 categorías, y 20 distractoras para probar el rechazo.
+- [`competencia.md`](competencia.md): Xiuxiu frente a Lippy, Lipflow, SRAVI y otros, funcionalidad por funcionalidad (ninguna funciona en catalán).
 - [`recerca-catala.md`](recerca-catala.md): estado de la investigación (BSC/UPC con vídeo sintético, MultiVSR, datasets) y por qué Xiuxiu evita el problema.
 - [`mac/Tests/README.md`](mac/Tests/README.md): prueba sintética de las 100 frases con el reconocedor real.
 

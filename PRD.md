@@ -1,7 +1,7 @@
 # Xiuxiu · Documento de requisitos de producto (PRD)
 
 **Versión 0.3 · 26 de diciembre de 2026 · Responsable: Carlos**
-Plan técnico relacionado: [plan.md](plan.md) · Investigación en catalán: [recerca-catala.md](recerca-catala.md) · Frases: [data/](data/) · Código: [mac/](mac/)
+Plan técnico relacionado: [plan.md](plan.md) · Investigación en catalán: [recerca-catala.md](recerca-catala.md) · Competencia: [competencia.md](competencia.md) · Frases: [data/](data/) · Código: [mac/](mac/)
 
 ## 1. Resumen
 
