@@ -26,6 +26,12 @@ final class PhraseStore: ObservableObject {
     var trained: [Phrase] { phrases.filter { !$0.samples.isEmpty } }
 
     func add(_ text: String) { phrases.append(Phrase(text: text)); save() }
+    /// Afegeix les frases recomanades que encara no hi siguin (sense mostres: cal gravar-les).
+    func addRecommended() {
+        let have = Set(phrases.map { $0.text.lowercased() })
+        phrases += Recommended.catalan.filter { !have.contains($0.lowercased()) }.map { Phrase(text: $0) }
+        save()
+    }
     func remove(_ id: UUID) { phrases.removeAll { $0.id == id }; save() }
     func addSample(_ s: [[Float]], to id: UUID) { mutate(id) { $0.samples.append(s) } }
     func clearSamples(_ id: UUID) { mutate(id) { $0.samples.removeAll() } }
@@ -104,6 +110,7 @@ enum Matcher {
     }
 
     /// Umbral de rechazo a partir de lo mucho que varían tus propias repeticiones.
+    /// ×1.5 elegido con la prueba sintética catalana (mac/Tests/README.md); hay que recalibrarlo con bocas reales.
     static func threshold(_ phrases: [Phrase]) -> Float? {
         var ds: [Float] = []
         for p in phrases where p.samples.count >= 2 {
@@ -113,6 +120,6 @@ enum Matcher {
         }
         guard !ds.isEmpty else { return nil }
         ds.sort()
-        return ds[ds.count / 2] * 1.8
+        return ds[ds.count / 2] * 1.5
     }
 }

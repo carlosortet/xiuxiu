@@ -42,26 +42,26 @@ final class SessionController: ObservableObject {
     }
 
     func start() {
-        guard recordingSink == nil else { return show("Termina antes la grabación de «Mis frases».") }
-        guard !store.trained.isEmpty else { return show("Primero graba tus frases en 👄 › Mis frases…") }
+        guard recordingSink == nil else { return show("Acaba abans la gravació de «Les meves frases».") }
+        guard !store.trained.isEmpty else { return show("Primer grava les teves frases a 👄 › Les meves frases…") }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized: break
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { ok in DispatchQueue.main.async { if ok { self.start() } } }
             return
         default:
-            return show("Xiuxiu necesita la cámara: Ajustes del Sistema › Privacidad y seguridad › Cámara.")
+            return show("Xiuxiu necessita la càmera: Configuració del Sistema › Privacitat i seguretat › Càmera.")
         }
         target = TextInserter.captureTarget()
         frames = []
         candidates = []
         pendingCopy = nil
         opening = 0
-        hint = "Encendiendo la cámara…"
+        hint = "Engegant la càmera…"
         phase = .reading
         HotKeys.shared.setSessionKeys(true)
         overlay.show()
-        do { try tracker.start() } catch { return show("No encuentro ninguna cámara.") }
+        do { try tracker.start() } catch { return show("No trobo cap càmera.") }
         limitTimer?.invalidate()
         limitTimer = Timer.scheduledTimer(withTimeInterval: Self.maxSeconds, repeats: false) { [weak self] _ in
             if self?.phase == .reading { self?.finish() }
@@ -72,9 +72,9 @@ final class SessionController: ObservableObject {
         if let sink = recordingSink { return sink(frame, status) }
         guard phase == .reading else { return }
         switch status {
-        case .tracking: hint = "Te veo · articula la frase en silencio"
-        case .noFace: hint = "No veo tu boca · acércate o busca más luz"
-        case .multipleFaces: hint = "Hay más de una cara · pausa"
+        case .tracking: hint = "Et veig · articula la frase en silenci"
+        case .noFace: hint = "No et veig la boca · apropa't o busca més llum"
+        case .multipleFaces: hint = "Hi ha més d'una cara · pausa"
         }
         if let frame {
             frames.append(frame)
@@ -98,10 +98,10 @@ final class SessionController: ObservableObject {
 
     private func present(seen: Bool, ranked: [Matcher.Candidate], limit: Float?) {
         guard phase == .thinking else { return }   // cancelado mientras pensaba
-        guard seen else { return show("No he visto movimiento de labios. Vuelve a intentarlo.") }
-        guard let best = ranked.first else { return show("No tengo muestras con las que comparar.") }
+        guard seen else { return show("No he vist moviment de llavis. Torna-ho a provar.") }
+        guard let best = ranked.first else { return show("No tinc mostres per comparar.") }
         if let limit, best.distance > limit {
-            return show("No reconozco esa frase. Repítela o grábala en «Mis frases».")
+            return show("No reconec aquesta frase. Repeteix-la o grava-la a «Les meves frases».")
         }
         candidates = Array(ranked.prefix(3))
         phase = .draft
@@ -110,15 +110,15 @@ final class SessionController: ObservableObject {
     func choose(_ i: Int) {
         guard phase == .draft, i < candidates.count else { return }
         let text = candidates[i].text
-        guard let target else { return offerCopy(text, "No sé dónde estaba el cursor.") }
+        guard let target else { return offerCopy(text, "No sé on era el cursor.") }
         switch TextInserter.insert(text, into: target) {
         case .inserted: close()
-        case .changedTarget: offerCopy(text, "Has cambiado de ventana o de campo; no he escrito nada.")
-        case .blocked(let why): offerCopy(text, "Aquí no escribo (\(why)).")
-        case .unsupported: offerCopy(text, "Esta app no acepta escritura directa.")
+        case .changedTarget: offerCopy(text, "Has canviat de finestra o de camp; no he escrit res.")
+        case .blocked(let why): offerCopy(text, "Aquí no escric (\(why)).")
+        case .unsupported: offerCopy(text, "Aquesta app no accepta escriptura directa.")
         case .noPermission:
             TextInserter.promptTrust()
-            offerCopy(text, "Activa Xiuxiu en Ajustes › Privacidad y seguridad › Accesibilidad.")
+            offerCopy(text, "Activa Xiuxiu a Configuració › Privacitat i seguretat › Accessibilitat.")
         }
     }
 

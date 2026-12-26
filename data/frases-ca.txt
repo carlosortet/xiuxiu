@@ -1,0 +1,100 @@
+salutacions|Bon dia
+salutacions|Bona tarda
+salutacions|Bona nit
+salutacions|Hola, què tal?
+salutacions|Com estàs?
+salutacions|Fins després
+salutacions|Fins demà
+salutacions|Adéu, que vagi bé
+salutacions|Ens veiem aviat
+salutacions|Bon cap de setmana
+cortesia|Moltes gràcies
+cortesia|De res
+cortesia|Si us plau
+cortesia|Perdona
+cortesia|Ho sento molt
+cortesia|Cap problema
+cortesia|Moltes felicitats
+cortesia|Molta sort
+cortesia|Que vagi molt bé
+cortesia|Gràcies per tot
+respostes|Sí
+respostes|No
+respostes|D'acord
+respostes|Perfecte
+respostes|Molt bé
+respostes|Val
+respostes|Potser
+respostes|No ho sé
+respostes|Ja ho veurem
+respostes|Clar que sí
+respostes|Per descomptat
+respostes|És clar
+respostes|Tens raó
+respostes|No pot ser
+respostes|Ara mateix
+temps i llocs|Arribo en deu minuts
+temps i llocs|Ja arribo
+temps i llocs|Estic de camí
+temps i llocs|Faig tard
+temps i llocs|Arribaré una mica tard
+temps i llocs|On ets?
+temps i llocs|On quedem?
+temps i llocs|A quina hora quedem?
+temps i llocs|Quedem a les vuit
+temps i llocs|Ens veiem a casa
+temps i llocs|T'espero a baix
+temps i llocs|Ja sóc aquí
+temps i llocs|Surto ara
+temps i llocs|Truca'm quan puguis
+temps i llocs|Et truco després
+temps i llocs|Ara no puc parlar
+temps i llocs|Estic en una reunió
+temps i llocs|Parlem més tard
+temps i llocs|Envia'm la ubicació
+temps i llocs|Avui no puc
+preguntes|Què fas?
+preguntes|Què vols?
+preguntes|Com ha anat?
+preguntes|Quan vens?
+preguntes|Vens o no?
+preguntes|Necessites alguna cosa?
+preguntes|Has menjat?
+preguntes|Ho has vist?
+preguntes|M'ho pots enviar?
+preguntes|Em pots ajudar?
+preguntes|Quant costa?
+preguntes|Què en penses?
+preguntes|Tot bé?
+preguntes|Ho tens?
+preguntes|Per què?
+feina|Ho miro i et dic alguna cosa
+feina|T'ho envio ara
+feina|Ja t'ho he enviat
+feina|Ho tinc a punt
+feina|Ho revisem demà
+feina|Estic treballant
+feina|Bona feina
+feina|Ho parlem a la reunió
+feina|Envia-m'ho per correu
+feina|Estic d'acord amb tu
+feina|Queda pendent
+feina|Fet
+família i casa|T'estimo
+família i casa|Una abraçada
+família i casa|Molts petons
+família i casa|Ja he arribat a casa
+família i casa|Què sopem?
+família i casa|Compra pa, si us plau
+família i casa|Els nens ja dormen
+família i casa|Vaig a dormir
+família i casa|Que descansis
+família i casa|Bon profit
+estat d'ànim|Estic bé
+estat d'ànim|Estic cansat
+estat d'ànim|Quina il·lusió!
+estat d'ànim|Quina pena
+estat d'ànim|No et preocupis
+estat d'ànim|Tranquil, no passa res
+estat d'ànim|Em fa molta il·lusió
+estat d'ànim|Visca!

@@ -39,8 +39,8 @@ enum TextInserter {
               let el = focusedElement() else { return .changedTarget }
         if let original = target.element, !CFEqual(original, el) { return .changedTarget }
         if let bid = app.bundleIdentifier, blockedApps.contains(bid) { return .blocked("app protegida") }
-        if stringAttribute(el, kAXSubroleAttribute) == (kAXSecureTextFieldSubrole as String) { return .blocked("campo de contraseña") }
-        if let selected = stringAttribute(el, kAXSelectedTextAttribute), !selected.isEmpty { return .blocked("hay texto seleccionado") }
+        if stringAttribute(el, kAXSubroleAttribute) == (kAXSecureTextFieldSubrole as String) { return .blocked("camp de contrasenya") }
+        if let selected = stringAttribute(el, kAXSelectedTextAttribute), !selected.isEmpty { return .blocked("hi ha text seleccionat") }
 
         var settable: DarwinBoolean = false
         guard AXUIElementIsAttributeSettable(el, kAXSelectedTextAttribute as CFString, &settable) == .success,

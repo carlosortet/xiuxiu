@@ -1,6 +1,6 @@
 # Xiuxiu 👄 · dictado silencioso para Mac
 
-Articula una frase sin voz frente a la cámara y Xiuxiu la escribe donde tienes el cursor. En español, sin micrófono y sin conexión.
+Articula una frase sin voz frente a la cámara y Xiuxiu la escribe donde tienes el cursor. **Pensada para el catalán**, sin micrófono y sin conexión. (También funciona en castellano o cualquier idioma con tus frases.)
 
 > **Estado: v0.1 experimental.** El núcleo (cámara, Vision, reconocimiento y vistas) compila y pasa pruebas sintéticas ([detalles](mac/Tests/README.md)); la app completa aún no se ha compilado en un Mac. Reconoce las **frases personales** que hayas grabado antes. Todavía no transcribe frases nuevas; eso llega en v0.2 (ver [PRD](PRD.md)).
 
@@ -20,12 +20,18 @@ Esto compila Xiuxiu en tu Mac, la copia en `/Applications` y la abre. Aparecerá
 
 ## Cómo se usa
 
-1. 👄 › **Mis frases…** Añade frases («Llego en diez minutos», «Te llamo luego»…), pulsa **Grabar**, articúlalas en silencio y pulsa **Parar**. Graba al menos 3 muestras de cada una.
+1. 👄 › **Les meves frases…** Añade frases («Arribo en deu minuts», «Et truco després»…) o pulsa **Afegeix les 100 frases recomanades**. Pulsa **Grava**, articula en silencio y pulsa **Atura**. Graba al menos 3 muestras de las que uses.
 2. En cualquier app, deja el cursor donde quieras escribir.
 3. Pulsa **⌃⌥Espacio**, articula la frase y vuelve a pulsar **⌃⌥Espacio**.
 4. Xiuxiu te enseña hasta 3 opciones. **⌃⌥Espacio** o **⌃⌥1** escriben la primera; **⌃⌥2/⌃⌥3**, las otras; **⌃⌥X** descarta.
 
 Xiuxiu nunca pulsa Enviar, no escribe en contraseñas ni terminales y no sustituye texto seleccionado. Si cambias de ventana, no escribe y te ofrece copiar.
+
+## Catalán
+
+- [`data/frases-ca.txt`](data/frases-ca.txt): 100 frases frecuentes de mensajería en catalán, en 8 categorías, y 20 distractoras para probar el rechazo.
+- [`recerca-catala.md`](recerca-catala.md): estado de la investigación (BSC/UPC con vídeo sintético, MultiVSR, datasets) y por qué Xiuxiu evita el problema.
+- [`mac/Tests/README.md`](mac/Tests/README.md): prueba sintética de las 100 frases con el reconocedor real.
 
 ## Privacidad
 
